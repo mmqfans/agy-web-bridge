@@ -1,5 +1,7 @@
 # agy-web-bridge
 
+[English](README_EN.md) | 简体中文
+
 面向 **macOS + Antigravity (`agy`) + Gemini Web 家庭号池** 的双引擎联合开发桥接器：默认走 **彻底零公网的 `local-cdp`（`Repomix` + Secretlint + 本地 Chrome CDP）**，仅在超大单仓时可选切换为 **纯只读 `remote-mcp`**，配合 **CDP 直读 `/usage` 75% 自动轮换** 与 **本机 0-Token 单测循环**，将 **85% 以上高 Token 消耗任务**卸载至 Gemini Web 家庭号池，全程 **0 弹窗**。
 
 > **开源协议边界**：本仓库采用 [MIT License](LICENSE)。仅在可选超大仓 `remote-mcp` 模式下通过独立子进程（`subprocess`）调用用户自行安装的 `DicSeek/gemlatch`（`GPL-3.0-only`），本仓库不包含、不导入也不分发其任何源码或二进制（详见 [NOTICE](NOTICE)）。
