@@ -1,0 +1,3 @@
+# Intentionally empty: remote-mcp mode runs gemlatch in strict read-only mode.
+# No shell or scoped execution commands are permitted over the public tunnel.
+allowed_commands = []

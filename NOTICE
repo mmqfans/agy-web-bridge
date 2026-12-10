@@ -1,0 +1,10 @@
+# NOTICE
+
+`agy-web-bridge` is licensed under the MIT License.
+
+## Third-Party Optional External CLI Boundary
+
+When the optional `remote-mcp` engine is explicitly enabled by the user for very large monorepos, `agy-web-bridge` invokes the user's independently installed `gemlatch` CLI binary (`DicSeek/gemlatch`, licensed under `GPL-3.0-only`) strictly as an external subprocess (`subprocess.run`).
+
+- This repository does NOT include, vendor, import, statically link, or redistribute any `gemlatch` source code or binaries.
+- The default `local-cdp` engine operates with zero dependency on `gemlatch` and zero public network exposure.

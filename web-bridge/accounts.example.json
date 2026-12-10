@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "default_engine": "auto",
+  "switch_threshold_pct": 75,
+  "usage_cache_ttl_sec": 120,
+  "base_cdp_port": 9222,
+  "profile_root": "~/.agy-web-bridge/profiles",
+  "tmp_root": "~/.agy-web-bridge/tmp",
+  "worktree_root": "~/.agy-web-bridge/worktrees",
+  "local_cdp": {
+    "max_context_tokens": 500000,
+    "allow_compress_in_audit": true,
+    "secretlint_fail_closed": true,
+    "upload_timeout_sec": 60,
+    "response_timeout_sec": 300,
+    "extra_ignore_patterns": [
+      ".env*",
+      "*.pem",
+      "*.key",
+      "secrets.*",
+      "*.sqlite*"
+    ]
+  },
+  "remote_mcp": {
+    "enabled": false,
+    "min_gemlatch_version": "0.5.2",
+    "gateway_port": 3006,
+    "shared_mcp_url_hint": "https://<your-cf-domain>/mcp/<43-char-key>"
+  },
+  "accounts": [
+    {
+      "id": "family-1",
+      "cdp_port": 9222,
+      "user_data_dir": "~/.agy-web-bridge/profiles/family-1",
+      "mention": "",
+      "priority": 1,
+      "enabled": true
+    },
+    {
+      "id": "family-2",
+      "cdp_port": 9223,
+      "user_data_dir": "~/.agy-web-bridge/profiles/family-2",
+      "mention": "",
+      "priority": 2,
+      "enabled": true
+    }
+  ]
+}

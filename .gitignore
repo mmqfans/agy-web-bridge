@@ -1,0 +1,37 @@
+# Local account pool & runtime secrets (never commit)
+web-bridge/accounts.local.json
+web-bridge/accounts_state.json
+web-bridge/.accounts_state.json.lock
+web-bridge/*.lock
+web-bridge/.*.lock
+**/secret.key
+**/.runtime/
+**/chrome-profiles/
+**/handoff.md
+!web-bridge/prompts/handoff.md
+**/*.patch
+
+# Cloudflare / tunnel local configs
+cloudflared*.yml
+cloudflared*.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+secrets.*
+*.sqlite*
+
+# Logs & temporary artifacts
+logs/
+*.log
+.DS_Store
+
+# Python & Node
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
