@@ -2,10 +2,23 @@
 
 English | [简体中文](README.md)
 
-A dual-engine bridge for **macOS + Antigravity (`agy`) + Gemini Web family-group accounts**: defaults to **zero public exposure `local-cdp`** (`Repomix` + Secretlint + local loopback Chrome CDP), with an optional **strictly read-only `remote-mcp`** engine for very large monorepos. Combined with **direct CDP `/usage` 75% auto-rotation** and a **local 0-Token test loop**, it offloads **85%+ of high-token tasks** (codebase reading, coding, unit-test iteration, CUA screenshot diagnosis, and auditing) to a family-group pool of Gemini Web accounts with **zero popups**.
+A dual-engine bridge for **macOS + Antigravity (`agy`) + Gemini Web family-group accounts**: stay **exclusively inside `agy`** while automatically offloading heavy coding, test-fix loops, and auditing workloads to Gemini Web—and automatically balancing quota across multiple family-group web accounts with **zero popups and zero public exposure by default**.
 
 > **License Boundary**: This repository is licensed under the [MIT License](LICENSE). Only when the optional `remote-mcp` engine is explicitly enabled for huge monorepos does it invoke a user-installed external `DicSeek/gemlatch` CLI binary (`GPL-3.0-only`) via `subprocess`. This repository does not include, import, vendor, or redistribute any `gemlatch` source code or binaries (see [NOTICE](NOTICE)).
 > **Disclaimer**: Intended for personal local development, learning, and research. Before automating any web interface, review and comply with the target platform's Terms of Service, and never commit account credentials, cookies, or local runtime configs to Git.
+
+## Pain Points Solved
+
+- **Rapid `agy` quota burn**: Reading large repositories, writing multi-file implementations, iterating on failing unit tests, and running full-repo audits quickly exhaust Antigravity's high-tier model quota.
+- **Broken flow from manual copy-paste**: Copying code back and forth to Gemini Web disrupts engineering focus, risks leaking secrets, and can clobber uncommitted local work.
+- **Single-account rate limits**: Under heavy coding sessions, one Gemini Web account hits its 5-hour or weekly cap quickly—manually switching accounts and re-explaining context is tedious and error-prone.
+
+## Key Advantages
+
+- **Operate solely inside `agy`**: Give coding or audit instructions in `agy` as usual—never manually open browser tabs, copy-paste diffs, or juggle accounts. Context packing, web dispatch, patch application, local test execution, and rollback happen automatically in one closed loop.
+- **Automatic workload offloading to Gemini Web (85%+ `agy` token savings)**: `agy` handles lightweight orchestration and final review while automatically offloading codebase reading, implementation, iterative test-fix loops, UI failure screenshot diagnosis, and pre-commit auditing to Gemini Web—running local test retries at 0 `agy` tokens.
+- **Automatic multi-account web quota distribution (75% seamless rotation)**: Reads live 5-hour and weekly `/usage` via local CDP across your entire family-group account pool. Whenever an account hits 75% usage, rate-limits, or expires, it generates a compact `handoff.md` context summary and rotates seamlessly to the next healthy account—pooling multiple web quotas into one resilient backend.
+- **Zero public exposure & fail-closed security**: The default `local-cdp` engine runs strictly over `127.0.0.1` loopback with `Repomix` + Secretlint fail-closed scanning (blocking uploads on suspected secrets), paired with `GitCheckpoint` (preserving staged/unstaged diffs) and 3-tier `git apply` rollback.
 
 ## Quick Start (Isolated Family-Account Chrome Windows)
 
