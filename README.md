@@ -91,8 +91,26 @@ python3 web-bridge/web_dev_loop.py \
   --test-cmd "pytest -q"
 ```
 
+### 6. 让 `agy` 在任意项目自动识别（全局挂载）
+
+将本仓库软链为全局 Skill，并在 `~/.gemini/GEMINI.md` 中添加全局调度规则，之后你在任意本地项目里使用 `agy` 都会自动识别并调用本桥接器：
+
+```bash
+# 1. 注册全局 Skill
+mkdir -p ~/.agents/skills
+ln -sfn /path/to/agy-web-bridge ~/.agents/skills/agy-web-bridge
+
+# 2. 追加全局规则到 ~/.gemini/GEMINI.md（将 /path/to/agy-web-bridge 替换为本机实际路径）
+cat <<'EOF' >> ~/.gemini/GEMINI.md
+
+## Auto-Offload via agy-web-bridge
+For multi-file reading, coding, unit-test loops, CUA failure screenshots, or pre-commit audits in any local Git repo, read and follow `/path/to/agy-web-bridge/SKILL.md` and offload via `web-bridge/web_dev_loop.py` instead of burning `agy` quota directly.
+EOF
+```
+
 ## 核心文档（v2.1 基线）
 
+- [全局 Skill 接入说明（SKILL.md）](SKILL.md)
 - [总体架构、操作手册与实施计划](docs/WEB_DELEGATE_PLAN.md)
 - [产品需求文档（PRD）](docs/WEB_DELEGATE_PRD.md)
 - [技术规格说明书（SPEC）](docs/WEB_DELEGATE_SPEC.md)
@@ -105,6 +123,8 @@ agy-web-bridge/
 ├── NOTICE               # 第三方可选外部 CLI 协议边界声明
 ├── README.md            # 中文说明文档
 ├── README_EN.md         # 英文说明文档
+├── SKILL.md             # agy / Agent 全局 Skill 定义
+├── AGENTS.md            # agy 联合开发委派与退出码规范
 ├── docs/                # 架构计划、操作手册、PRD 与 SPEC
 ├── web-bridge/          # 家庭号管理、CDP 查额、双引擎与 0-Token 闭环脚本
 │   ├── drivers/         # 外置本地 CDP 驱动适配层

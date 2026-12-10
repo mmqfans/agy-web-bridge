@@ -91,8 +91,26 @@ python3 web-bridge/web_dev_loop.py \
   --test-cmd "pytest -q"
 ```
 
+### 6. Enable Global Auto-Discovery in `agy` Across All Projects
+
+Symlink this repository as a global Skill and add a short routing rule to `~/.gemini/GEMINI.md` so `agy` automatically discovers and invokes `agy-web-bridge` in any local repository:
+
+```bash
+# 1. Register as a global Skill
+mkdir -p ~/.agents/skills
+ln -sfn /path/to/agy-web-bridge ~/.agents/skills/agy-web-bridge
+
+# 2. Append global routing rule to ~/.gemini/GEMINI.md (replace /path/to/agy-web-bridge with your local path)
+cat <<'EOF' >> ~/.gemini/GEMINI.md
+
+## Auto-Offload via agy-web-bridge
+For multi-file reading, coding, unit-test loops, CUA failure screenshots, or pre-commit audits in any local Git repo, read and follow `/path/to/agy-web-bridge/SKILL.md` and offload via `web-bridge/web_dev_loop.py` instead of burning `agy` quota directly.
+EOF
+```
+
 ## Documentation (v2.1 Baseline)
 
+- [Global Skill Specification (`SKILL.md`)](SKILL.md)
 - [Architecture, Operations Manual & Implementation Plan (ZH)](docs/WEB_DELEGATE_PLAN.md)
 - [Product Requirements Document (ZH)](docs/WEB_DELEGATE_PRD.md)
 - [Technical Specification (ZH)](docs/WEB_DELEGATE_SPEC.md)
@@ -105,6 +123,8 @@ agy-web-bridge/
 ├── NOTICE               # Third-party optional external CLI boundary notice
 ├── README.md            # Chinese README
 ├── README_EN.md         # English README
+├── SKILL.md             # Global agy / Agent Skill definition
+├── AGENTS.md            # agy delegation & exit-code specification
 ├── docs/                # Plan, PRD, and Technical Specification
 ├── web-bridge/          # Account pool manager, CDP usage checker, dual engines & test loop
 │   ├── drivers/         # External local CDP driver adapters
